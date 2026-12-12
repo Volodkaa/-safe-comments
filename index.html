@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Безопасная доска комментариев</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html" aria-label="Доска комментариев, главная"><span class="brand-mark" aria-hidden="true">C</span> COMMENT<span class="brand-light">BOARD</span></a>
+      <span class="course">Учебный проект · Практическая работа № 6</span>
+    </div>
+  </header>
+  <main class="container">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">МОДУЛЬ 06 / БЕЗОПАСНОСТЬ</p>
+      <h1 id="page-title">Доска комментариев</h1>
+      <p>Оставляйте сообщения и обсуждайте идеи. Весь пользовательский ввод отображается как обычный текст.</p>
+    </section>
+    <div class="layout">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <h2 id="form-title">Новый комментарий</h2>
+        <p class="muted">Заполните оба поля, чтобы добавить запись.</p>
+        <form id="comment-form" novalidate>
+          <div class="field">
+            <div class="field-heading"><label for="name">Имя</label><span id="name-count" class="character-count">0 / 30</span></div>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Например, Владимир" required aria-describedby="name-hint name-error">
+            <small id="name-hint">От 2 до 30 символов.</small>
+            <p id="name-error" class="field-error" hidden></p>
+          </div>
+          <div class="field">
+            <div class="field-heading"><label for="comment">Комментарий</label><span id="comment-count" class="character-count">0 / 200</span></div>
+            <textarea id="comment" name="comment" rows="5" placeholder="Напишите свой комментарий…" required aria-describedby="comment-hint comment-error"></textarea>
+            <small id="comment-hint">От 1 до 200 символов. Пробелы по краям не учитываются.</small>
+            <p id="comment-error" class="field-error" hidden></p>
+          </div>
+          <button type="submit" class="primary">Добавить <span aria-hidden="true">+</span></button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="panel list-panel" aria-labelledby="list-title">
+        <div class="list-heading"><h2 id="list-title">Комментарии</h2><span class="total" id="total" aria-live="polite">Всего: 0</span></div>
+        <div id="empty-state" class="empty-state">
+          <span class="empty-icon" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M7 8.5h22v15H17l-7 5v-5H7v-15Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 14h12M12 18h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <h3>Пока нет комментариев</h3>
+          <p>Добавьте первую запись с помощью формы.</p>
+        </div>
+        <ul id="comments" class="comments" aria-label="Список комментариев"></ul>
+      </section>
+    </div>
+    <aside class="note"><span aria-hidden="true">i</span><p>Записи хранятся только в текущем сеансе страницы. После перезагрузки список очистится.</p></aside>
+  </main>
+  <footer class="container footer">Практическая работа № 6 · HTML, CSS и JavaScript</footer>
+</body>
+</html>
